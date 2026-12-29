@@ -1,0 +1,2 @@
+const { contextBridge, ipcRenderer } = require('electron');
+contextBridge.exposeInMainWorld('SaveHost', { desktop: true, save: s => ipcRenderer.send('save', String(s)), exportSave: () => ipcRenderer.send('export'), importSave: () => ipcRenderer.send('import'), openFolder: () => ipcRenderer.send('folder'), openLink: u => ipcRenderer.send('link', String(u)), update: () => ipcRenderer.send('update') });

@@ -1,0 +1,50 @@
+{
+  "name": "boxing-brawler",
+  "productName": "Boxing Brawler",
+  "version": "1.0.0",
+  "description": "A free fan-made 3D brawler",
+  "author": "Boxing Brawler",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "test": "node test-files.js",
+    "build": "electron-builder --win nsis --x64 --publish never"
+  },
+  "dependencies": {
+    "fflate": "^0.8.2"
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0",
+    "playwright-core": "^1.63.0"
+  },
+  "build": {
+    "appId": "game.brawler",
+    "electronLanguages": [
+      "en-US"
+    ],
+    "files": [
+      "main.js",
+      "preload.js",
+      "files.js",
+      "public.pem",
+      "icon.png",
+      "game/**/*"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "compression": "maximum",
+    "win": {
+      "target": "nsis",
+      "icon": "icon.png"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "artifactName": "BoxingBrawler-Setup.exe",
+      "createDesktopShortcut": true,
+      "deleteAppDataOnUninstall": false
+    }
+  }
+}

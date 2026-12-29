@@ -1,0 +1,6 @@
+*.apk binary
+*.zip binary
+*.version text eol=lf
+*.sig binary
+*.png binary
+*.pem text eol=lf

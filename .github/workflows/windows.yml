@@ -1,0 +1,26 @@
+# Builds the Windows app, installs and runs it on a real Windows machine, and only then puts it up for download
+name: Windows app
+on:
+  push: { branches: [main], paths: ['desktop/**', '.github/workflows/windows.yml'] }
+  workflow_dispatch:
+permissions: { contents: write }
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 25
+    defaults: { run: { shell: bash } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: cd desktop && npm ci --no-audit --no-fund && node unpack.js && node test-files.js && npm run build
+      - name: Install it and play
+        run: |
+          cd desktop; (cd dist && ./BoxingBrawler-Setup.exe //S); EXE="$LOCALAPPDATA/Programs/boxing-brawler/Boxing Brawler.exe"; for i in $(seq 60); do [ -f "$EXE" ] && break; sleep 2; done; sleep 5; ls -la "$EXE"; ls -la dist/*.exe; node test-app.js win "$(cygpath -w "$EXE")"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: pictures, path: 'desktop/win-*.png' }
+      - name: Put it up for download
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          V=pc-$(cat pc.version | tr -d '\r\n '); gh release view $V >/dev/null 2>&1 || gh release create $V --latest --title "Boxing Brawler for Windows" --notes "Download BoxingBrawler-Setup.exe and run it. Windows may say the publisher is unknown: choose More info, then Run anyway."; gh release upload $V desktop/dist/BoxingBrawler-Setup.exe --clobber
