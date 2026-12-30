@@ -1,6 +1,6 @@
 # Boxing Brawler
 
-A free, non-profit fan-made 3D brawler for Windows and Android.
+A free, non-profit 3D brawler for Windows and Android.
 
 **Windows:** download [BoxingBrawler-Setup.exe](https://github.com/GarpNewgate/boxing-brawler/releases/latest/download/BoxingBrawler-Setup.exe) and run it. Windows may say the publisher is unknown, because the app is not signed with a paid certificate. Choose **More info**, then **Run anyway**.
 
@@ -17,4 +17,4 @@ A free, non-profit fan-made 3D brawler for Windows and Android.
 | `desktop` | The Windows app's code |
 | `app.version`, `pc.version`, `game.version` | The newest version numbers |
 
-This is an unofficial fan project. One Piece belongs to Eiichiro Oda and its publishers.
+This is a free parody. It is not affiliated with, or endorsed by, any company or author.

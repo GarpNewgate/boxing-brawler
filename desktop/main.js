@@ -1,6 +1,6 @@
 // The PC app: one window that shows the game from this computer. The page gets no access to the computer except the six calls in preload.js.
 const { app, BrowserWindow, protocol, ipcMain, dialog, shell, net, session } = require('electron'), fs = require('fs'), path = require('path'), { Saves, Updates, good, number } = require('./files.js');
-const APP = 2, LINKS = ['https://www.thetrevorproject.org/donate/', 'https://bestfriends.org/donate'], HOME = 'brawler://game/index.html', TYPE = { '.html': 'text/html', '.js': 'text/javascript', '.woff2': 'font/woff2', '.txt': 'text/plain' }; // raise APP, and pc.version, when this file changes
+const APP = 3, LINKS = ['https://www.thetrevorproject.org/donate/', 'https://bestfriends.org/donate'], HOME = 'brawler://game/index.html', TYPE = { '.html': 'text/html', '.js': 'text/javascript', '.woff2': 'font/woff2', '.txt': 'text/plain' }; // raise APP, and pc.version, when this file changes
 if (process.env.BRAWLER_DATA) app.setPath('userData', process.env.BRAWLER_DATA); // tests only
 if (!app.requestSingleInstanceLock()) app.quit();
 protocol.registerSchemesAsPrivileged([{ scheme: 'brawler', privileges: { standard: true, secure: true, supportFetchAPI: true } }]);
